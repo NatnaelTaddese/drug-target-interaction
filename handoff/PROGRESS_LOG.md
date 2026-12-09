@@ -99,6 +99,109 @@ that were missing, and create a handoff system for future agent sessions.
 
 ---
 
+## 2026-12-09 — Downloaded 28 of the 32 reading-list papers
+**Session:** Claude Code, local on the Mac
+**Asked for:** fetch the papers on the literature reading lists so an agent can write a deep report from them.
+
+**Done**
+- Downloaded 28 PDFs into `literature/papers/04_causal-invariant/` (17),
+  `05_benchmarks-baselines/` (5) and `06_reliability-calibration/` (6), named per
+  `literature/README.md`. 23 are arXiv copies; 5 (CE-DTI, BindingDB 2015, DeepDTA, MolTrans,
+  DeepPurpose) are the published versions from PMC's open-access set.
+- Checked every file: valid PDF, plausible page count, expected title on page 1. All 23 arXiv
+  IDs were checked against the arXiv API before download, including the 5 that the reading
+  list gave as "search by title" (Rosenfeld, Gulrajani, Sagawa, Sundararajan, Ying).
+- `literature/papers/INVENTORY.md`: rows for all 28 with source and "why it matters".
+  `literature/BIBLIOGRAPHY.bib`: 5 missing entries added (now 52), section markers updated.
+  `literature/READING_LIST.md`: cut to the 4 papers still missing. `literature/README.md`:
+  dropped "04 is empty".
+
+**Found**
+- This Mac has network access to arXiv/OpenAlex, but `pmc.ncbi.nlm.nih.gov`, Europe PMC's
+  PDF render and bioRxiv serve bot-check pages to curl. PMC open-access PDFs are reachable at
+  `https://pmc-oa-opendata.s3.amazonaws.com/PMCxxxxxxx.1/PMCxxxxxxx.1.pdf` (NLM's official
+  AWS open-data copy).
+- Poppler (`pdftotext`/`pdfinfo`) is **not** installed on the Mac; the CLAUDE.md environment
+  note describes the cloud box. Verification used `pypdf` in a throwaway venv.
+- The inventory header said 22 PDFs before this session; the actual count was 21 (20 articles
+  + 1 duplicate). Corrected: now 49 files, 48 distinct articles.
+- The arXiv title of 2610.03456 (Chung et al.) carries a stray trailing "Copy"; the bib entry
+  uses the clean title. Its arXiv comment says NeurIPS 2026 AI4DD workshop.
+
+**Not done / blocked**
+- 4 papers not fetched: Davis 2011 (*Nat. Biotechnol.*), Tang 2014 (KIBA, *JCIM*) and Bernett
+  2024 (*Nat. Methods*) have no legal free copy; GraphDTA's bioRxiv preprint is free but
+  bioRxiv blocked the scripted download. Links and target filenames are in `READING_LIST.md`.
+- DrugBAN and Hirschfeld are preprint copies; the journal versions differ in layout and maybe
+  wording, so check quotes against the published version before citing pages.
+
+**Next**
+- Save the 4 missing PDFs by hand (library or browser).
+- Run the deep literature report over `papers/04`–`06`, starting with CE-DTI.
+
+
+## 2026-12-09 — Literature review report over all 48 papers
+**Session:** Claude Code (cloud session, project thread "Write literature review report"), working
+in `/Users/nat/Dev/drug-target-interaction` over the device connection.
+**Asked for:** go through the reading list and the PDFs on disk and produce a reference report we
+can both come back to.
+
+**Done**
+- Wrote `literature/LITERATURE_REVIEW.md` (~14,000 words, 11 sections). Per-paper entries for all
+  48 articles — method, views / causal mechanism, datasets and split protocol, key results, read
+  depth, and what it means for this dissertation — then §8 synthesis (established findings,
+  standard baseline sets, the protocol vocabulary and one canonical split suite), §9 gaps per
+  paper, §10 reading order, §11 corrections.
+- Extracted text from every PDF with `pdftotext -layout` and quoted numbers from the papers' own
+  tables. Read depth is stated per paper and is not uniform: CE-DTI in full; DrugBAN, CIGA,
+  DrugOOD, Chung, GOOD and the on-disk DTI papers from their PDFs including results tables; the
+  invariance-theory and Paper-3 papers at abstract + headline-claim level.
+- Updated `handoff/HANDOFF.md`: the review is listed under "where the project stands", step 3 now
+  includes the protein-cluster split and AUPRC-first reporting, step 6 now warns about DrugOOD's
+  negative result, and two new open questions for Hussen.
+
+**Found**
+- The 28 reading-list PDFs landed in `papers/04`–`06` at 06:59 today, mid-review, so the report
+  covers them from the actual PDFs rather than from abstracts. Thank you.
+- **DrugBAN goes from AUROC 0.960 in-domain on BindingDB to 0.575 under its own clustering-based
+  cross-domain split**; CDAN recovers ~3 points. That is the clearest motivation number in the
+  literature for Paper 2, and it is in a *Nature Machine Intelligence* paper.
+- **On DrugOOD, invariance buys about one AUC point.** CIGA's Table 2 (LBAP core-IC50):
+  ERM 71.79 / 68.85 / 66.70 (assay / scaffold / size), IRM 72.12 / 68.69 / 66.54, V-REx 72.05 /
+  68.92 / 66.33, CIGAv2 73.17 / 69.70 / 67.78, **IID oracle 85.56 / 84.71 / 85.83**; DIR is *below*
+  ERM. DrugOOD's own benchmark and DomainBed agree. The proposal's ">10% OOD gain" is not supported
+  by anything published on drug data and should be restated (review §9).
+- **Paper 2's claim can be stated narrowly and defended:** invariant graph learning has been applied
+  to ligand-based affinity (DrugOOD LBAP, molecules only) and to DTI over association networks
+  (CE-DTI) — never to drug–target pairs with an explicit protein view and named environments.
+  CE-DTI's causal term is worth ~2% in its own ablation versus ~6% for its fusion, and EEG-DTI
+  beats it on AUROC in both of its cold-start cells.
+- **Target shift, not chemical shift, is what breaks DTA models** (Chung et al.: RMSE 0.95 under
+  scaffold/fingerprint shift vs 1.30–1.32 under protein and dual shift, with architecture rankings
+  reversing, Kendall τ = −0.55). A protein-cluster split was missing from our plan.
+- **Paper 3's shelf is empty in a useful way:** no DTI paper in this collection reports ECE or
+  conformal coverage, and none reports either under distribution shift.
+- Smaller things: FusionDTI's in-domain / cross-domain table captions contradict its own prose
+  (quote the prose); every one of the 52 citation keys used in the review resolves in
+  `BIBLIOGRAPHY.bib`, and no bibliography entry is orphaned.
+
+**Not done / blocked**
+- `literature/LITERATURE_REVIEW.md` is **not committed**. File deletion is still blocked for remote
+  sessions here, and `git add`/`git commit` need to create and delete `.git/*.lock`; a
+  half-completed git write would wedge later git commands (the D-3 problem). Commit it from the Mac
+  on a branch, per D-7.
+- A zero-byte probe file used to test whether deletion is permitted could not be removed; it is
+  parked at `_to_delete/.deltest_claude`. Delete that folder locally.
+- Data loader and split code were deliberately left out of scope for this session.
+
+**Next**
+- Answer the five open questions in `data/README.md` — in particular whether `data/raw/` is a TDC
+  export (TDC is now on disk and ships named split functions).
+- Then build the split suite in `literature/LITERATURE_REVIEW.md` §8.3 as index files in
+  `data/splits/`, reusing PCIM-DTA's released split files where possible.
+
+---
+
 ## Template for the next entry
 
 ```
