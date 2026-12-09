@@ -1247,12 +1247,9 @@ the bookkeeping. Checked and confirmed:
    TDC ships named split functions, so confirming this resolves two of the five open questions in
    `data/README.md` and fixes the label conventions before any code is written.
 
-**Two housekeeping notes from this session.**
-- **This file is not committed.** File deletion is still blocked for remote sessions in this folder,
-  and `git commit`/`git add` need to create and remove `.git/*.lock`, so git was deliberately not
-  run from here — a half-completed git write would leave a lock file and wedge later git commands
-  (the original reason for D-3). Commit `literature/LITERATURE_REVIEW.md` from the Mac, on a
-  branch, per D-7.
-- A zero-byte probe file used to test whether deletion is permitted could not be removed and was
-  moved to `_to_delete/.deltest_claude`. Delete that folder locally when convenient; nothing else
-  in the folder was touched except the files listed in today's `PROGRESS_LOG.md` entry.
+**Housekeeping note.** This file and the downloaded-papers bookkeeping were committed on branch
+`literature-review` (`e07c6a0`, `ae04e21`) and merged into `main` with `--no-ff` (`a9fa126`) on
+2026-12-09, at Hussen's request. **Nothing was pushed:** `main` is 3 commits ahead of
+`origin/main`, and since the remote is SSH with the key on the Mac, the push has to happen there
+(`git push origin main`). Note that this merge was made directly on `main` rather than through a
+pull request, which D-7 asks for by convention.

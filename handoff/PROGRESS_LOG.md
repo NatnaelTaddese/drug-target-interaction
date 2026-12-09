@@ -185,13 +185,16 @@ can both come back to.
   (quote the prose); every one of the 52 citation keys used in the review resolves in
   `BIBLIOGRAPHY.bib`, and no bibliography entry is orphaned.
 
+**Committed**
+- Hussen asked for it to be committed and merged, so file deletion was enabled for this session
+  (git needs to create and remove `.git/*.lock`) and the work went onto branch
+  `literature-review` as two commits — `e07c6a0` (the 28 downloaded papers: INVENTORY,
+  READING_LIST, BIBLIOGRAPHY, DECISIONS) and `ae04e21` (LITERATURE_REVIEW.md, HANDOFF,
+  PROGRESS_LOG) — then merged into `main` with `--no-ff` (merge `a9fa126`).
+- **Nothing was pushed.** `main` is 3 commits ahead of `origin/main`. The remote is SSH and the
+  key lives on the Mac, so push from there: `git push origin main`.
+
 **Not done / blocked**
-- `literature/LITERATURE_REVIEW.md` is **not committed**. File deletion is still blocked for remote
-  sessions here, and `git add`/`git commit` need to create and delete `.git/*.lock`; a
-  half-completed git write would wedge later git commands (the D-3 problem). Commit it from the Mac
-  on a branch, per D-7.
-- A zero-byte probe file used to test whether deletion is permitted could not be removed; it is
-  parked at `_to_delete/.deltest_claude`. Delete that folder locally.
 - Data loader and split code were deliberately left out of scope for this session.
 
 **Next**

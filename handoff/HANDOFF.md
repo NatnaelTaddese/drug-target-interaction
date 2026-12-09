@@ -74,9 +74,9 @@ Last updated: **2026-12-09** by a Claude Code session (literature review report 
 - Should the proposal's ">10% OOD gain" target be restated before the defence (see
   `LITERATURE_REVIEW.md` §9, Paper 2)? Nothing published supports a 10% gain from invariance on
   drug data.
-- `literature/LITERATURE_REVIEW.md` is written but **not committed** (git writes are avoided from
-  remote sessions while file deletion is blocked — see §11 of that file). Commit it from the Mac
-  on a branch, per D-7.
+- `main` is **3 commits ahead of `origin/main`** (the literature review and the downloaded-papers
+  bookkeeping, merged locally on 2026-12-09 at Hussen's request). The remote is SSH and the key is
+  on the Mac, so push from there when convenient: `git push origin main`.
 - Are the DAVIS/KIBA/BindingDB CSVs from Therapeutics Data Commons? If so, which version?
 - ~~Should the folder be put under version control?~~ Done 2026-12-09: private GitHub repo
   `NatnaelTaddese/drug-target-interaction` (D-6). Raw data and paper PDFs are not in it.
