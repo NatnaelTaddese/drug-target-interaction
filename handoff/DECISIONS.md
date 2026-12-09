@@ -62,3 +62,15 @@ rulesets and branch protection on private repos for free accounts ("Upgrade to G
 and personal-account collaborators always get write access. The user chose to stay on the
 free plan. If the account is upgraded to Pro later, add a ruleset on `main`: block force
 push and deletion, require a PR with 1 approval, repository admin as bypass actor.
+
+## D-8 — Open-access copies for the reading list; arXiv copies named `_arXiv` (2026-12-09)
+**Decision.** Reading-list PDFs are fetched only from legal open-access sources: arXiv,
+PubMed Central's open-access set, or bioRxiv. A paper with no such copy is left in
+`READING_LIST.md` for the user to get through the library. When the file on disk is an arXiv
+copy of a conference or journal paper, it is named with year = arXiv-ID year and venue =
+`arXiv` (as the existing `2024_Meng_FusionDTI_arXiv.pdf` is). The real venue goes in
+`BIBLIOGRAPHY.bib` and in the "Source" column of `INVENTORY.md`.
+**Why.** The filename should describe the file actually on disk, so nobody quotes page numbers
+from a preprint as if it were the journal version. The bibliography is what gets cited.
+**How.** PMC PDFs come from `https://pmc-oa-opendata.s3.amazonaws.com/<PMCID>.1/<PMCID>.1.pdf`,
+because the PMC website and Europe PMC return bot-check pages to scripts.

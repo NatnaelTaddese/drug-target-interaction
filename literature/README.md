@@ -20,7 +20,7 @@ Examples: `2024_Yang_MINDG_Bioinformatics.pdf`, `2026_Dun_LaPro-DTA_arXiv.pdf`.
 - `papers/03_generalization-coldstart` — domain generalisation, domain adaptation, cold start,
   distribution shift (Paper 2).
 - `papers/04_causal-invariant` — causal representation learning, invariance, causal attention
-  (Paper 2). Currently empty: the candidates are listed in `READING_LIST.md`.
+  (Paper 2).
 - `papers/05_benchmarks-baselines` — benchmark datasets and the baselines everyone compares to.
 - `papers/06_reliability-calibration` — uncertainty, calibration, conformal prediction,
   attribution and interpretability (Paper 3).

@@ -1,7 +1,15 @@
 # Paper inventory
 
-22 PDFs on disk (21 distinct articles + 1 duplicate), all present before the 2026-12-09
-reorganisation. "Old name" is the filename as it was in `documents/reference-papers/`.
+49 PDFs on disk (48 distinct articles + 1 duplicate).
+
+- Sections 00–03: 20 articles + 1 duplicate present before the 2026-12-09 reorganisation
+  (the earlier header said 22/21; a recount on 2026-12-09 found 21 files). "Old name" is the
+  filename as it was in `documents/reference-papers/`.
+- Sections 04–06: 28 PDFs downloaded on 2026-12-09 (second pass) from the open-access links in
+  `../READING_LIST.md`. "Source" says which copy is on disk. arXiv copies are the latest arXiv
+  version; for a conference paper this is usually the camera-ready text, but cite the venue
+  (see `../BIBLIOGRAPHY.bib`). Each file was checked: valid PDF, plausible page count, title on
+  page 1. PMC copies come from NLM's PMC Open Access dataset (`pmc-oa-opendata` on AWS).
 
 ## 00_reviews
 
@@ -43,15 +51,53 @@ reorganisation. "Old name" is the filename as it was in `documents/reference-pap
 | `2026_Guo_LNMGAT_FrontBioinform.pdf` | Guo S., Liu W., Zou J., Ban T., Dong G., "LNMGAT: Laplacian-regularised pseudo-negative mining graph attention network for robust DTI under multi-scenario cold start", *Front. Bioinform.* 6:1882476 (2026) | `LNMGAT.pdf` | Negative-sampling bias is one of the dataset artifacts Paper 2 claims to be robust to; this paper tackles it head-on. |
 | `2026_Zhou_PCIM-DTA_Bioinformatics.pdf` | Zhou Z., Chen M., Zhou W., Xiao Q., "PCIM-DTA: pairwise conditional interaction modeling under cold-start", *Bioinformatics* 42(9) btag646 (2026) | `PCIM-DTA.pdf` | Defines the five-setting protocol (Warm, Cold-drug, Cold-target, Cold-both, Scaffold-drug) on Davis and BindingDB-Kd — adopt this protocol so Paper 2's numbers are directly comparable. Code: github.com/1322469934/PCIM-DTA. |
 
+## 04_causal-invariant
+
+| File | Article | Source | Why it matters |
+|------|---------|--------|----------------|
+| `2021_Schoelkopf_Causal-representation-learning_arXiv.pdf` | Schölkopf B. et al., "Toward Causal Representation Learning", *Proc. IEEE* 109(5) (2021) 612–634 | arXiv:2102.11107 | Proposal ref. [6]. The vocabulary (SCM, intervention, invariance, disentanglement) Chapters 2 and 4 must use precisely. |
+| `2019_Arjovsky_IRM_arXiv.pdf` | Arjovsky M., Bottou L., Gulrajani I., Lopez-Paz D., "Invariant Risk Minimization" (2019) | arXiv:1907.02893 | Proposal ref. [7]. The IRM penalty the method section promises; read the assumptions, not just the objective. |
+| `2020_Krueger_REx_arXiv.pdf` | Krueger D. et al., "Out-of-Distribution Generalization via Risk Extrapolation (REx)", *ICML* 2021 | arXiv:2003.00688 | V-REx is usually a stronger, more stable baseline than IRMv1; Paper 2 needs it as a comparison. |
+| `2021_Ahuja_IB-IRM_arXiv.pdf` | Ahuja K. et al., "Invariance Principle Meets Information Bottleneck for OOD Generalization", *NeurIPS* 2021 | arXiv:2106.06607 | IB-IRM; explains when IRM alone provably fails. |
+| `2020_Rosenfeld_Risks-of-IRM_arXiv.pdf` | Rosenfeld E., Ravikumar P., Risteski A., "The Risks of Invariant Risk Minimization", *ICLR* 2021 | arXiv:2010.05761 (ICLR camera-ready) | Standard critique: IRM may need many environments to beat ERM. Decide the environment design with this in hand. |
+| `2020_Gulrajani_DomainBed_arXiv.pdf` | Gulrajani I., Lopez-Paz D., "In Search of Lost Domain Generalization" (DomainBed), *ICLR* 2021 | arXiv:2007.01434 | Tuned ERM matches most DG methods: Paper 2's gains must be measured against a tuned ERM baseline. |
+| `2019_Sagawa_GroupDRO_arXiv.pdf` | Sagawa S., Koh P.W., Hashimoto T.B., Liang P., "Distributionally Robust Neural Networks for Group Shifts" (Group DRO), *ICLR* 2020 | arXiv:1911.08731 | The non-causal robustness baseline reviewers ask for alongside IRM. |
+| `2022_Wu_DIR_arXiv.pdf` | Wu Y.-X., Wang X., Zhang A., He X., Chua T.-S., "Discovering Invariant Rationales for Graph Neural Networks" (DIR), *ICLR* 2022 | arXiv:2201.12872 | Causal rationale discovery on graphs — the clearest template for causal masking on molecular graphs. |
+| `2022_Chen_CIGA_arXiv.pdf` | Chen Y. et al., "Learning Causally Invariant Representations for OOD Generalization on Graphs" (CIGA), *NeurIPS* 2022 | arXiv:2202.05441 | Formal SCM for graph OOD + contrastive invariance objective; closest theory to the proposed framework. |
+| `2021_Sui_CAL_arXiv.pdf` | Sui Y. et al., "Causal Attention for Interpretable and Generalizable Graph Classification" (CAL), *KDD* 2022 | arXiv:2112.15089 | Literally "causal attention" on graphs; must be cited. |
+| `2022_Miao_GSAT_arXiv.pdf` | Miao S., Liu M., Li P., "Interpretable and Generalizable Graph Learning via Stochastic Attention Mechanism" (GSAT), *ICML* 2022 | arXiv:2201.12987 | Subgraph information bottleneck; serves Paper 2 (invariance) and Paper 3 (attribution). |
+| `2022_Wu_EERM_arXiv.pdf` | Wu Q., Zhang H., Yan J., Wipf D., "Handling Distribution Shifts on Graphs: An Invariance Perspective" (EERM), *ICLR* 2022 | arXiv:2202.02466 | Environment inference without environment labels — the situation for DAVIS/KIBA/BindingDB. |
+| `2022_Gui_GOOD_arXiv.pdf` | Gui S., Li X., Wang L., Ji S., "GOOD: A Graph Out-of-Distribution Benchmark", *NeurIPS D&B* 2022 | arXiv:2206.08452 | Split design, metrics and covariate/concept-shift vocabulary. |
+| `2024_Qiao_CE-DTI_Bioinformatics.pdf` | Qiao G., Wang G., Li Y., "Causal enhanced drug-target interaction prediction based on graph generation and multi-source information fusion" (CE-DTI), *Bioinformatics* 40(10) btae570 (2024) | PMC11639159 (published version) | **Nearest competitor to the whole dissertation**: causal/non-causal node separation + causal-invariance contrastive learning for DTI. State Paper 2's contribution relative to this. |
+| `2022_Ji_DrugOOD_arXiv.pdf` | Ji Y. et al., "DrugOOD: OOD Dataset Curator and Benchmark for AI-aided Drug Discovery" (2022) | arXiv:2201.09637 | Ready-made OOD splits (assay, scaffold, size, protein) with noise annotations; could replace hand-made shifts in Paper 2. |
+| `2026_Chung_Beyond-random-splits-DTA_arXiv.pdf` | Chung M. et al., "Beyond Random Splits: Evaluating Drug-Target Affinity Models Under Chemically and Biologically Motivated Distribution Shifts" (2026), NeurIPS 2026 AI4DD workshop | arXiv:2610.03456 | Model rankings reverse under dual drug+protein shift — direct evidence for Paper 2's premise and a protocol to adopt. |
+| `2022_Bai_DrugBAN_arXiv.pdf` | Bai P., Miljković F., John B., Lu H., "Interpretable bilinear attention network with domain adaptation improves drug-target prediction" (DrugBAN), *Nat. Mach. Intell.* 5 (2023) 126–136 | arXiv:2208.02194 (preprint; journal version is paywalled) | Reference point for interpretable attention + cross-domain DTI; spans Papers 1–3. |
+
+## 05_benchmarks-baselines
+
+| File | Article | Source | Why it matters |
+|------|---------|--------|----------------|
+| `2016_Gilson_BindingDB-2015_NAR.pdf` | Gilson M.K. et al., "BindingDB in 2015", *Nucleic Acids Res.* 44(D1) (2016) D1045–D1053 | PMC4702793 (published version) | Provenance of `BindingDB_Kd.csv`, including assay-type caveats. |
+| `2018_Oeztuerk_DeepDTA_Bioinformatics.pdf` | Öztürk H., Özgür A., Ozkirimli E., "DeepDTA: deep drug–target binding affinity prediction", *Bioinformatics* 34(17) (2018) i821–i829 | PMC6129291 (published version) | The baseline every DAVIS/KIBA table starts from, and the source of the standard splits. |
+| `2021_Huang_MolTrans_Bioinformatics.pdf` | Huang K., Xiao C., Glass L.M., Sun J., "MolTrans: Molecular Interaction Transformer for DTI prediction", *Bioinformatics* 37(6) (2021) 830–836 | PMC8098026 (published version) | Substructure-level transformer; standard binary-DTI comparison. |
+| `2020_Huang_DeepPurpose_Bioinformatics.pdf` | Huang K. et al., "DeepPurpose: a deep learning library for drug–target interaction prediction", *Bioinformatics* 36(22-23) (2020) 5545–5547 | PMC8016467 (published version) | Proposal ref. [33]; the toolkit whose CSV format `data/raw/` appears to follow — cheap, credible baselines. |
+| `2021_Huang_TDC_arXiv.pdf` | Huang K. et al., "Therapeutics Data Commons", *NeurIPS D&B* 2021 | arXiv:2102.09548 | Likely source of the dataset files; standard way to cite splits and metrics. |
+
+Still missing here (paywalled or blocked, see `../READING_LIST.md`): Davis 2011 (DAVIS), Tang 2014 (KIBA), GraphDTA 2021, Bernett 2024.
+
+## 06_reliability-calibration
+
+| File | Article | Source | Why it matters |
+|------|---------|--------|----------------|
+| `2017_Guo_Calibration-modern-NNs_arXiv.pdf` | Guo C., Pleiss G., Sun Y., Weinberger K.Q., "On Calibration of Modern Neural Networks", *ICML* 2017 | arXiv:1706.04599 | Temperature scaling, ECE, reliability diagrams — named in the proposal. |
+| `2021_Angelopoulos_Conformal-prediction-intro_arXiv.pdf` | Angelopoulos A.N., Bates S., "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification" (2021) | arXiv:2107.07511 | Conformal prediction and the exchangeability assumption that distribution shift breaks — a tension Chapter 5 should address openly. |
+| `2020_Hirschfeld_UQ-molecular-property_arXiv.pdf` | Hirschfeld L., Swanson K., Yang K., Barzilay R., Coley C.W., "Uncertainty Quantification Using Neural Networks for Molecular Property Prediction", *J. Chem. Inf. Model.* 60(8) (2020) 3770–3780 | arXiv:2005.10036 (preprint) | Empirical comparison of UQ methods in this data regime; tells you which to implement first. |
+| `2019_Amini_Deep-evidential-regression_arXiv.pdf` | Amini A., Schwarting W., Soleimany A., Rus D., "Deep Evidential Regression", *NeurIPS* 2020 | arXiv:1910.02600 | Single-pass aleatoric/epistemic split — cheapest route to the proposal's two kinds of uncertainty. |
+| `2017_Sundararajan_Integrated-gradients_arXiv.pdf` | Sundararajan M., Taly A., Yan Q., "Axiomatic Attribution for Deep Networks" (Integrated Gradients), *ICML* 2017 | arXiv:1703.01365 | The attribution baseline causal attribution must be compared against. |
+| `2019_Ying_GNNExplainer_arXiv.pdf` | Ying R., Bourgeois D., You J., Zitnik M., Leskovec J., "GNNExplainer", *NeurIPS* 2019 | arXiv:1903.03894 | Graph attribution baseline for the Chapter 5 comparison. |
+
 ## _duplicates
 
 | File | Note |
 |------|------|
 | `2026_Ahmad_ML-for-DTI-comprehensive-review_CSBJ_copy2.pdf` | Second copy of the Ahmad et al. CSBJ review (was `r2.pdf`). Byte-different scan of the same article; kept rather than deleted. |
-
-## Empty on purpose
-
-`04_causal-invariant`, `05_benchmarks-baselines`, `06_reliability-calibration` have no PDFs
-yet. That is the single biggest gap in the collection: the dissertation's novelty is causal
-invariance, and not one causal/invariance paper is on disk. Candidates with links are in
-`../READING_LIST.md`.

@@ -1,6 +1,8 @@
 % Bibliography for "Multi-View Deep Causal Learning for Drug-Target Interaction Prediction"
 % Compiled 2026-12-09. Journal metadata for the published articles came from PubMed.
 % [ON DISK] = PDF in literature/papers/; [TO GET] = see literature/READING_LIST.md.
+% Sections marked [ON DISK] on 2026-12-09 (second pass) hold arXiv/PMC copies; where the
+% PDF on disk is a preprint of a journal/conference paper, INVENTORY.md says so.
 % Page numbers marked "??" were not visible in the PDF metadata and need checking.
 
 % ---------------------------------------------------------------- reviews [ON DISK]
@@ -184,7 +186,7 @@
   doi     = {10.1093/bioinformatics/btag646}
 }
 
-% ------------------------------------ causal / invariant foundations [TO GET]
+% ------------------------------------ causal / invariant foundations [ON DISK]
 @article{scholkopf2021causal,
   title   = {Toward Causal Representation Learning},
   author  = {Sch{\"o}lkopf, Bernhard and Locatello, Francesco and Bauer, Stefan and Ke, Nan Rosemary and Kalchbrenner, Nal and Goyal, Anirudh and Bengio, Yoshua},
@@ -216,7 +218,29 @@
   note      = {arXiv:2106.06607}
 }
 
-% ------------------------------------------ causal / invariant on graphs [TO GET]
+@inproceedings{rosenfeld2021risks,
+  title     = {The Risks of Invariant Risk Minimization},
+  author    = {Rosenfeld, Elan and Ravikumar, Pradeep and Risteski, Andrej},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  note      = {arXiv:2010.05761}
+}
+@inproceedings{gulrajani2021domainbed,
+  title     = {In Search of Lost Domain Generalization},
+  author    = {Gulrajani, Ishaan and Lopez-Paz, David},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021},
+  note      = {arXiv:2007.01434}
+}
+@inproceedings{sagawa2020groupdro,
+  title     = {Distributionally Robust Neural Networks for Group Shifts: On the Importance of Regularization for Worst-Case Generalization},
+  author    = {Sagawa, Shiori and Koh, Pang Wei and Hashimoto, Tatsunori B. and Liang, Percy},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2020},
+  note      = {arXiv:1911.08731}
+}
+
+% ------------------------------------------ causal / invariant on graphs [ON DISK]
 @inproceedings{wu2022dir,
   title     = {Discovering Invariant Rationales for Graph Neural Networks},
   author    = {Wu, Ying-Xin and Wang, Xiang and Zhang, An and He, Xiangnan and Chua, Tat-Seng},
@@ -260,7 +284,7 @@
   note      = {arXiv:2206.08452}
 }
 
-% --------------------------------------------------- causal / OOD in DTI [TO GET]
+% --------------------------------------------------- causal / OOD in DTI [ON DISK]
 @article{qiao2024cedti,
   title   = {Causal enhanced drug-target interaction prediction based on graph generation and multi-source information fusion},
   author  = {Qiao, Guanyu and Wang, Guohua and Li, Yang},
@@ -294,7 +318,7 @@
   note    = {arXiv:2208.02194}
 }
 
-% --------------------------------------------- benchmarks and baselines [TO GET]
+% --------------------------------------------- benchmarks and baselines [ON DISK except Davis 2011, Tang 2014, GraphDTA, Bernett 2024]
 @article{davis2011comprehensive,
   title   = {Comprehensive analysis of kinase inhibitor selectivity},
   author  = {Davis, Mindy I. and Hunt, Jeremy P. and Herrgard, Sanna and Ciceri, Pietro and Wodicka, Lisa M. and Pallares, Gabriel and Hocker, Michael and Treiber, Daniel K. and Zarrinkar, Patrick P.},
@@ -382,7 +406,7 @@
   doi     = {10.1038/s41592-024-02362-y}
 }
 
-% ----------------------------- reliability, calibration, attribution [TO GET]
+% ----------------------------- reliability, calibration, attribution [ON DISK]
 @inproceedings{guo2017calibration,
   title     = {On Calibration of Modern Neural Networks},
   author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
@@ -412,4 +436,19 @@
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   year      = {2020},
   note      = {arXiv:1910.02600}
+}
+
+@inproceedings{sundararajan2017ig,
+  title     = {Axiomatic Attribution for Deep Networks},
+  author    = {Sundararajan, Mukund and Taly, Ankur and Yan, Qiqi},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2017},
+  note      = {arXiv:1703.01365}
+}
+@inproceedings{ying2019gnnexplainer,
+  title     = {GNNExplainer: Generating Explanations for Graph Neural Networks},
+  author    = {Ying, Rex and Bourgeois, Dylan and You, Jiaxuan and Zitnik, Marinka and Leskovec, Jure},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2019},
+  note      = {arXiv:1903.03894}
 }
