@@ -1,0 +1,29 @@
+old_path,new_path,date
+documents/proposals/Proposal-ALLI HUSSEN YESUF.pdf,docs/proposal/2026-04_PhD-proposal_Hussen-Yesuf.pdf,2026-12-09
+documents/reference-papers/r1.pdf,literature/papers/00_reviews/2026_Wang_Unified-survey-DTI-DTA_BiotechAdv.pdf,2026-12-09
+"documents/reference-papers/Machine learning for drug-target interaction prediction- A comprehensive review of model, challlenge, and computational strategies.pdf",literature/papers/00_reviews/2026_Ahmad_ML-for-DTI-comprehensive-review_CSBJ.pdf,2026-12-09
+documents/reference-papers/r2.pdf,literature/papers/_duplicates/2026_Ahmad_ML-for-DTI-comprehensive-review_CSBJ_copy2.pdf,2026-12-09
+documents/reference-papers/r3.pdf,literature/papers/00_reviews/2026_Panahandeh_NN-based-DTI-review_MolDivers.pdf,2026-12-09
+documents/reference-papers/MINDG.pdf,literature/papers/01_multiview-fusion/2024_Yang_MINDG_Bioinformatics.pdf,2026-12-09
+documents/reference-papers/HMBVIP.pdf,literature/papers/01_multiview-fusion/2025_Yang_HMBVIP_JCIM.pdf,2026-12-09
+documents/reference-papers/MFA-DTI.pdf,literature/papers/01_multiview-fusion/2024_Chen_MFA-DTI_Methods.pdf,2026-12-09
+documents/reference-papers/MSI-DTI.pdf,literature/papers/01_multiview-fusion/2024_Zhao_MSI-DTI_BriefBioinform.pdf,2026-12-09
+documents/reference-papers/FusionDTI.pdf,literature/papers/01_multiview-fusion/2024_Meng_FusionDTI_arXiv.pdf,2026-12-09
+documents/reference-papers/TriDTI.pdf,literature/papers/01_multiview-fusion/2026_Yun_TriDTI_BriefBioinform.pdf,2026-12-09
+documents/reference-papers/LDM-DTI.pdf,literature/papers/01_multiview-fusion/2026_Ji_LDM-DTI_ESWA.pdf,2026-12-09
+documents/reference-papers/DualPG-DTA.pdf,literature/papers/01_multiview-fusion/2026_Chen_DualPG-DTA_AdvSci.pdf,2026-12-09
+documents/reference-papers/Contrastive learning in both structure  and Function space.pdf,literature/papers/01_multiview-fusion/2026_Zhang_Contrastive-structure-function-DTI_BMCBioinf.pdf,2026-12-09
+documents/reference-papers/GS-DTI.pdf,literature/papers/02_graph-structure/2025_Yu_GS-DTI_Bioinformatics.pdf,2026-12-09
+documents/reference-papers/iNGNN-DTI.pdf,literature/papers/02_graph-structure/2024_Sun_iNGNN-DTI_Bioinformatics.pdf,2026-12-09
+documents/reference-papers/HCAF-DTA.pdf,literature/papers/02_graph-structure/2025_Li_HCAF-DTA_arXiv.pdf,2026-12-09
+documents/reference-papers/MMDG-DTI 2025.pdf,literature/papers/03_generalization-coldstart/2025_Hua_MMDG-DTI_PatternRecog.pdf,2026-12-09
+documents/reference-papers/Multilevel Attention Network with Semi-supervised Domain Adaptation for.pdf,literature/papers/03_generalization-coldstart/2024_Xie_MlanDTI_AAAI.pdf,2026-12-09
+documents/reference-papers/LaPro-DTA.pdf,literature/papers/03_generalization-coldstart/2026_Dun_LaPro-DTA_arXiv.pdf,2026-12-09
+documents/reference-papers/LNMGAT.pdf,literature/papers/03_generalization-coldstart/2026_Guo_LNMGAT_FrontBioinform.pdf,2026-12-09
+documents/reference-papers/PCIM-DTA.pdf,literature/papers/03_generalization-coldstart/2026_Zhou_PCIM-DTA_Bioinformatics.pdf,2026-12-09
+datasets/DAVIS.csv,data/raw/DAVIS.csv,2026-12-09
+datasets/DAVIS_binary.csv,data/raw/DAVIS_binary.csv,2026-12-09
+datasets/KIBA.csv,data/raw/KIBA.csv,2026-12-09
+datasets/KIBA_binary.csv,data/raw/KIBA_binary.csv,2026-12-09
+datasets/BindingDB_Kd.csv,data/raw/BindingDB_Kd.csv,2026-12-09
+datasets/BindingDB_Kd_binary.csv,data/raw/BindingDB_Kd_binary.csv,2026-12-09
