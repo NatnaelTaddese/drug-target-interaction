@@ -53,3 +53,12 @@ carry a `.gitkeep` so the layout survives a clone. The git-lock concern in D-3 a
 remote sessions only; this was set up from a local session on the Mac.
 **Consequence.** A fresh clone has no data and no papers: they must be shared out of band
 (see "Getting started" in `README.md`).
+
+## D-7 — `main` is protected by convention only (2026-12-09)
+**Decision.** Collaborators work on branches and merge through pull requests; nobody pushes
+or force-pushes to `main`. Written into `README.md` ("Getting started") and `CLAUDE.md`.
+**Why.** The user wanted force pushes blocked and PRs required, but GitHub rejects both
+rulesets and branch protection on private repos for free accounts ("Upgrade to GitHub Pro"),
+and personal-account collaborators always get write access. The user chose to stay on the
+free plan. If the account is upgraded to Pro later, add a ruleset on `main`: block force
+push and deletion, require a PR with 1 approval, repository admin as bypass actor.

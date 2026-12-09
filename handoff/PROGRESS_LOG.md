@@ -80,6 +80,25 @@ that were missing, and create a handoff system for future agent sessions.
 
 ---
 
+## 2026-12-09 — Branch protection attempted; PR workflow by convention
+**Session:** Claude Code, local on the Mac
+**Asked for:** block force pushes to `main` and require collaborators to use PRs.
+
+**Done**
+- Documented the branch + PR workflow in `README.md` and `CLAUDE.md`; recorded D-7.
+
+**Found**
+- GitHub returns 403 "Upgrade to GitHub Pro" for both rulesets and branch protection on this
+  private repo (free account). User chose to keep it unprotected.
+
+**Not done / blocked**
+- No enforced protection on `main`.
+
+**Next**
+- If the account gets Pro, apply the ruleset described in D-7.
+
+---
+
 ## Template for the next entry
 
 ```

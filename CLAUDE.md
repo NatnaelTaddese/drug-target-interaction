@@ -44,6 +44,8 @@ learning for drug–target interaction (DTI) prediction**, delivered as three pa
   (`NatnaelTaddese/drug-target-interaction`, see `handoff/DECISIONS.md` D-6). `data/raw/`,
   `data/processed/` and the literature PDFs are git-ignored and never committed. Still treat
   `handoff/PROGRESS_LOG.md` as the narrative history: append, never rewrite.
+- **Changes reach `main` only through pull requests.** Commit on a branch, push it, open a PR.
+  Never push or force-push to `main`. This is a convention, not enforced by GitHub (D-7).
 
 ## Before you end a session
 

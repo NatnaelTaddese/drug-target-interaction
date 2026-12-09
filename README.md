@@ -26,6 +26,10 @@ git clone git@github.com:NatnaelTaddese/drug-target-interaction.git
    every PDF with its file name and theme folder; `literature/READING_LIST.md` has links.
 4. Conventions (reproducible experiments, no fabricated citations, numbers only from
    `results/`) are in `CLAUDE.md` and apply to humans too.
+5. **Never push to `main`, and never force-push it.** Work on a branch
+   (`git switch -c <your-name>/<topic>`), push the branch, and open a pull request for review.
+   GitHub does not enforce this on this repo (branch protection needs a paid plan for private
+   repos), so it relies on everyone following it.
 
 ## Folder layout
 
